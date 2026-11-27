@@ -8,7 +8,7 @@
 
 ## 2. Produtos - repository
 
-- [ ] 2.1 Criar `internal/produtos/repository.go` com `Repository` (recebe `*sql.DB`) e métodos `Criar`, `ListarTodos`, `BuscarPorID`, `Atualizar`, `Remover`, cada um usando `context.Context` e placeholders parametrizados
+- [x] 2.1 Criar `internal/produtos/repository.go` com `Repository` (recebe `*sql.DB`) e métodos `Criar`, `ListarTodos`, `BuscarPorID`, `Atualizar`, `Remover`, cada um usando `context.Context` e placeholders parametrizados
 
 ## 3. Produtos - service
 
