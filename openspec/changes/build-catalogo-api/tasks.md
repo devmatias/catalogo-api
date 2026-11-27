@@ -33,8 +33,8 @@
 
 ## 6. Verificação manual (end-to-end)
 
-- [ ] 6.1 `docker compose up -d` (Postgres, Redis, RabbitMQ já definidos)
-- [ ] 6.2 `go run ./cmd/api` e confirmar que inicia sem erro
-- [ ] 6.3 Via curl: login como admin → criar produto → listar → buscar por id duas vezes (confirmar cache hit na segunda) → atualizar → remover
-- [ ] 6.4 Confirmar no painel do RabbitMQ (`http://localhost:15672`) que o evento `produto.criado` foi publicado ao criar um produto
-- [ ] 6.5 Confirmar que um usuário com role `user` recebe 403 ao tentar criar/atualizar/remover produto
+- [x] 6.1 `docker compose up -d` (Postgres, Redis, RabbitMQ já definidos)
+- [x] 6.2 `go run ./cmd/api` e confirmar que inicia sem erro
+- [x] 6.3 Via curl: login como admin → criar produto → listar → buscar por id duas vezes (confirmar cache hit na segunda) → atualizar → remover
+- [x] 6.4 Confirmar no painel do RabbitMQ (`http://localhost:15672`) que o evento `produto.criado` foi publicado ao criar um produto
+- [x] 6.5 Confirmar que um usuário com role `user` recebe 403 ao tentar criar/atualizar/remover produto
