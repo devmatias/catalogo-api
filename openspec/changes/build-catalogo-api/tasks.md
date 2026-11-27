@@ -21,8 +21,8 @@
 
 ## 4. Produtos - handler
 
-- [ ] 4.1 Criar `internal/produtos/handler.go` com `Handler` (recebe `Service`) e os métodos HTTP: `Criar` (POST), `Listar` (GET), `BuscarPorID` (GET /{id}), `Atualizar` (PUT /{id}), `Remover` (DELETE /{id})
-- [ ] 4.2 Garantir os status codes conforme a spec: 201 (criado), 200 (ok), 204 (removido), 403 (sem permissão), 404 (não encontrado), 409 (sku duplicado)
+- [x] 4.1 Criar `internal/produtos/handler.go` com `Handler` (recebe `Service`) e os métodos HTTP: `Criar` (POST), `Listar` (GET), `BuscarPorID` (GET /{id}), `Atualizar` (PUT /{id}), `Remover` (DELETE /{id})
+- [x] 4.2 Garantir os status codes conforme a spec: 201 (criado), 200 (ok), 204 (removido), 403 (sem permissão), 404 (não encontrado), 409 (sku duplicado)
 
 ## 5. Wiring (main.go)
 
