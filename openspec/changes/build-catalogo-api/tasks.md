@@ -12,12 +12,12 @@
 
 ## 3. Produtos - service
 
-- [ ] 3.1 Criar `internal/produtos/service.go` com `Service` (recebe `Repository`, `*redis.Client`, `*events.Publisher`)
-- [ ] 3.2 Implementar `Criar`: grava via repository; em caso de sucesso, publica `produto.criado` (JSON do produto) no RabbitMQ
-- [ ] 3.3 Implementar `BuscarPorID` com cache-aside: tenta `GET produto:<id>` no Redis; em cache miss, busca no Postgres e grava no Redis com TTL de 60s
-- [ ] 3.4 Implementar `Atualizar`: atualiza via repository e, em caso de sucesso, remove `produto:<id>` do Redis
-- [ ] 3.5 Implementar `Remover`: remove via repository e, em caso de sucesso, remove `produto:<id>` do Redis
-- [ ] 3.6 Implementar `ListarTodos`: delega direto ao repository, sem cache
+- [x] 3.1 Criar `internal/produtos/service.go` com `Service` (recebe `Repository`, `*redis.Client`, `*events.Publisher`)
+- [x] 3.2 Implementar `Criar`: grava via repository; em caso de sucesso, publica `produto.criado` (JSON do produto) no RabbitMQ
+- [x] 3.3 Implementar `BuscarPorID` com cache-aside: tenta `GET produto:<id>` no Redis; em cache miss, busca no Postgres e grava no Redis com TTL de 60s
+- [x] 3.4 Implementar `Atualizar`: atualiza via repository e, em caso de sucesso, remove `produto:<id>` do Redis
+- [x] 3.5 Implementar `Remover`: remove via repository e, em caso de sucesso, remove `produto:<id>` do Redis
+- [x] 3.6 Implementar `ListarTodos`: delega direto ao repository, sem cache
 
 ## 4. Produtos - handler
 
