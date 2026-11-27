@@ -1,31 +1,45 @@
 package auth
 
-// Usuario representa um usuário do sistema, com a senha já em formato hash.
-// Lista fixa em memória (ver design.md) — sem cadastro real, só o suficiente
-// para exercitar login + JWT + RBAC de ponta a ponta.
+import (
+	"context"
+	"database/sql"
+	"errors"
+)
+
+// Usuario representa um usuário persistido na tabela `usuarios`.
 type Usuario struct {
+	ID        int
 	Nome      string
 	SenhaHash string
 	Role      string
 }
 
-// usuarios: senha "admin123" para o usuário admin, "user123" para joao.
-// Hashes gerados com bcrypt.GenerateFromPassword (custo padrão).
-var usuarios = map[string]Usuario{
-	"admin": {
-		Nome:      "admin",
-		SenhaHash: "$2a$10$bXMVWUYkTAJP8lnthp3pRO0c0mAY/e23fwXw1NSzbwK8.uEQ3wSza",
-		Role:      "admin",
-	},
-	"joao": {
-		Nome:      "joao",
-		SenhaHash: "$2a$10$pEq/Wnr/ihyrf2rGG/018.zhGgIwVHfISl/rp.CLjdz9a5KFKEhVm",
-		Role:      "user",
-	},
+// ErrUsuarioNaoEncontrado é retornado quando nenhum usuário com o nome buscado existe.
+var ErrUsuarioNaoEncontrado = errors.New("usuário não encontrado")
+
+// Repository dá acesso à tabela `usuarios` no Postgres.
+type Repository struct {
+	db *sql.DB
 }
 
-// BuscarUsuario procura um usuário pelo nome. O segundo retorno indica se foi encontrado.
-func BuscarUsuario(nome string) (Usuario, bool) {
-	usuario, encontrado := usuarios[nome]
-	return usuario, encontrado
+// NovoRepository cria um Repository a partir de uma conexão já aberta.
+func NovoRepository(db *sql.DB) *Repository {
+	return &Repository{db: db}
+}
+
+// BuscarUsuario busca um usuário pelo nome de login.
+func (r *Repository) BuscarUsuario(ctx context.Context, nome string) (Usuario, error) {
+	var usuario Usuario
+	linha := r.db.QueryRowContext(ctx,
+		"SELECT id, nome, senha_hash, role FROM usuarios WHERE nome = $1",
+		nome,
+	)
+	err := linha.Scan(&usuario.ID, &usuario.Nome, &usuario.SenhaHash, &usuario.Role)
+	if errors.Is(err, sql.ErrNoRows) {
+		return Usuario{}, ErrUsuarioNaoEncontrado
+	}
+	if err != nil {
+		return Usuario{}, err
+	}
+	return usuario, nil
 }
