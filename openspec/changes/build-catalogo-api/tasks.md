@@ -1,10 +1,10 @@
 ## 1. Auth
 
-- [ ] 1.1 Criar migration `migrations/0002_criar_usuarios.{up,down}.sql`: tabela `usuarios` (id, nome único, senha_hash, role) com seed dos 2 usuários de teste (admin/admin123 role admin, joao/user123 role user, hash bcrypt pré-calculado)
-- [ ] 1.2 Criar `internal/auth/usuarios.go` como repository que busca usuário por nome no Postgres (`BuscarUsuario(ctx context.Context, nome string) (Usuario, error)`)
-- [ ] 1.3 Criar `internal/auth/jwt.go` com `GerarToken(usuario, role string) (string, error)` e `ValidarToken(tokenString string) (*Claims, error)`
-- [ ] 1.4 Criar `internal/auth/middleware.go` com `ComAutenticacao(proximo http.Handler) http.Handler` (valida Bearer token) e `ComRole(role string, proximo http.Handler) http.Handler` (valida RBAC)
-- [ ] 1.5 Criar `internal/auth/handler.go` com `HandlerLogin` para `POST /login` (busca usuário via repository, verifica senha com bcrypt, emite token)
+- [x] 1.1 Criar migration `migrations/0002_criar_usuarios.{up,down}.sql`: tabela `usuarios` (id, nome único, senha_hash, role) com seed dos 2 usuários de teste (admin/admin123 role admin, joao/user123 role user, hash bcrypt pré-calculado)
+- [x] 1.2 Criar `internal/auth/usuarios.go` como repository que busca usuário por nome no Postgres (`BuscarUsuario(ctx context.Context, nome string) (Usuario, error)`)
+- [x] 1.3 Criar `internal/auth/jwt.go` com `GerarToken(usuario, role string) (string, error)` e `ValidarToken(tokenString string) (*Claims, error)`
+- [x] 1.4 Criar `internal/auth/middleware.go` com `ComAutenticacao(proximo http.Handler) http.Handler` (valida Bearer token) e `ComRole(role string, proximo http.Handler) http.Handler` (valida RBAC)
+- [x] 1.5 Criar `internal/auth/handler.go` com `HandlerLogin` para `POST /login` (busca usuário via repository, verifica senha com bcrypt, emite token)
 
 ## 2. Produtos - repository
 
