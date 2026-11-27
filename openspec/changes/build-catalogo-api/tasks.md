@@ -26,10 +26,10 @@
 
 ## 5. Wiring (main.go)
 
-- [ ] 5.1 Criar `cmd/api/main.go`: carregar `config.Load()`, conectar `db.Connect`, `cache.Connect`, `events.Connect`
-- [ ] 5.2 Montar o `http.ServeMux` com as rotas de `/login` e `/produtos*`, aplicando `ComAutenticacao`/`ComRole` conforme a spec de `auth`
-- [ ] 5.3 Aplicar as migrations (via `golang-migrate`, reaproveitando o padrão do go-32) antes de começar a servir requisições
-- [ ] 5.4 Iniciar `http.ListenAndServe` na porta de `config.Port`, com log de inicialização
+- [x] 5.1 Criar `cmd/api/main.go`: carregar `config.Load()`, conectar `db.Connect`, `cache.Connect`, `events.Connect`
+- [x] 5.2 Montar o `http.ServeMux` com as rotas de `/login` e `/produtos*`, aplicando `ComAutenticacao`/`ComRole` conforme a spec de `auth`
+- [x] 5.3 Aplicar as migrations (via `golang-migrate`, reaproveitando o padrão do go-32) antes de começar a servir requisições
+- [x] 5.4 Iniciar `http.ListenAndServe` na porta de `config.Port`, com log de inicialização
 
 ## 6. Verificação manual (end-to-end)
 
