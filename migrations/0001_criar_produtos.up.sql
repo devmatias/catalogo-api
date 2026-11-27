@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS produtos (
+    id SERIAL PRIMARY KEY,
+    sku TEXT NOT NULL UNIQUE,
+    nome TEXT NOT NULL,
+    preco NUMERIC(10,2) NOT NULL,
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT now()
+);
