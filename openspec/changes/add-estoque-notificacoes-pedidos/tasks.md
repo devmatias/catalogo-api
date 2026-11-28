@@ -19,7 +19,7 @@
 
 ## 3. Pedidos
 
-- [ ] 3.1 Criar migrations `migrations/0005_criar_pedidos.{up,down}.sql`: tabelas `pedidos` (`id`, `usuario_id` FK, `status` default `'criado'`, `criado_em`) e `itens_pedido` (`id`, `pedido_id` FK, `produto_id` FK, `quantidade` com `CHECK (quantidade > 0)`, `preco_unitario`)
+- [x] 3.1 Criar migrations `migrations/0005_criar_pedidos.{up,down}.sql`: tabelas `pedidos` (`id`, `usuario_id` FK, `status` default `'criado'`, `criado_em`) e `itens_pedido` (`id`, `pedido_id` FK, `produto_id` FK, `quantidade` com `CHECK (quantidade > 0)`, `preco_unitario`)
 - [ ] 3.2 Criar `internal/pedidos/model.go` com as structs `Pedido` e `ItemPedido`
 - [ ] 3.3 Criar `internal/pedidos/repository.go` com `Repository` (recebe `*sql.DB`) e `Criar(ctx, usuarioID int, itens []ItemPedidoEntrada) (Pedido, error)`: abre `db.BeginTx`, insere `pedidos`, e para cada item — busca `preco` em `produtos` (`sql.ErrNoRows` → `ErrProdutoNaoEncontrado`), faz o upsert de estoque dentro da transação (mesma lógica SQL da tarefa 1.3, duplicada propositalmente — ver design.md decisão 3) traduzindo `23514` para `ErrEstoqueInsuficiente`, insere `itens_pedido`; em qualquer erro faz `tx.Rollback()`, no sucesso `tx.Commit()`
 - [ ] 3.4 Implementar `Repository.ListarPorUsuario(ctx, usuarioID int) ([]Pedido, error)` (cada `Pedido` já com seus `ItemPedido` carregados)
