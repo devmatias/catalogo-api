@@ -1,8 +1,8 @@
 ## 1. Estoque
 
 - [x] 1.1 Criar migration `migrations/0003_criar_estoque.{up,down}.sql`: tabela `estoque` (`produto_id` PK/FK para `produtos.id`, `quantidade` com `CHECK (quantidade >= 0)`)
-- [ ] 1.2 Criar `internal/estoque/model.go` com a struct `Estoque` (`ProdutoID`, `Quantidade`)
-- [ ] 1.3 Criar `internal/estoque/repository.go` com `Repository` (recebe `*sql.DB`) e métodos:
+- [x] 1.2 Criar `internal/estoque/model.go` com a struct `Estoque` (`ProdutoID`, `Quantidade`)
+- [x] 1.3 Criar `internal/estoque/repository.go` com `Repository` (recebe `*sql.DB`) e métodos:
       - `ConsultarQuantidade(ctx, produtoID) (int, error)` — `ErrEstoqueNaoEncontrado` se não houver registro
       - `Ajustar(ctx, produtoID, delta int) (int, error)` — `INSERT ... ON CONFLICT (produto_id) DO UPDATE SET quantidade = estoque.quantidade + $delta RETURNING quantidade`; traduz SQLSTATE `23514` (`check_violation` da constraint `quantidade >= 0`) para `ErrEstoqueInsuficiente`, e `23503` (`foreign_key_violation`, produto_id inexistente) para `ErrProdutoNaoEncontrado`
 - [ ] 1.4 Criar `internal/estoque/handler.go` com `Handler` (recebe `Repository` diretamente — sem `Service`, já que não há cache nem evento neste domínio) e os métodos HTTP: `ConsultarQuantidade` (GET `/estoque/{produto_id}`), `Ajustar` (POST `/estoque/{produto_id}/ajustar`)
