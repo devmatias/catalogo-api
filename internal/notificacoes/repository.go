@@ -41,7 +41,7 @@ func (r *Repository) ListarPorUsuario(ctx context.Context, usuarioID int) ([]Not
 	}
 	defer linhas.Close()
 
-	var notificacoes []Notificacao
+	notificacoes := []Notificacao{}
 	for linhas.Next() {
 		var n Notificacao
 		if err := linhas.Scan(&n.ID, &n.UsuarioID, &n.Mensagem, &n.Lida, &n.CriadoEm); err != nil {

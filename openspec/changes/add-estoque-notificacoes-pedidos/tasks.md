@@ -14,8 +14,8 @@
 - [x] 2.2 Criar `internal/notificacoes/model.go` com a struct `Notificacao`
 - [x] 2.3 Criar `internal/notificacoes/repository.go` com `Repository` (recebe `*sql.DB`) e métodos `Criar(ctx, usuarioID int, mensagem string) (Notificacao, error)` e `ListarPorUsuario(ctx, usuarioID int) ([]Notificacao, error)`
 - [x] 2.4 Criar `internal/notificacoes/consumer.go` com `Consumidor` (abre sua própria conexão+canal AMQP a partir da URL do RabbitMQ, e recebe `Repository`): declara uma fila durável própria, vincula (`QueueBind`) ao exchange `catalogo-eventos`, e expõe `Iniciar(ctx)` que consome em loop (`autoAck=false`) — faz unmarshal no `envelopeRecebido` mínimo (`evento`, `usuario_id`), ignora (ack, sem persistir) se `usuario_id == 0`, senão persiste via `Repository.Criar` e só então confirma (`Ack`); em erro de persistência, rejeita com reentrega (`Nack` + `requeue=true`)
-- [ ] 2.5 Criar `internal/notificacoes/handler.go` com `Handler` (recebe `Repository` e `*auth.Repository`, pra resolver `claims.Usuario` → `usuario_id`) e o método `Listar` (GET `/notificacoes`)
-- [ ] 2.6 Garantir os status codes conforme a spec: 200 (ok, lista vazia ou não)
+- [x] 2.5 Criar `internal/notificacoes/handler.go` com `Handler` (recebe `Repository` e `*auth.Repository`, pra resolver `claims.Usuario` → `usuario_id`) e o método `Listar` (GET `/notificacoes`)
+- [x] 2.6 Garantir os status codes conforme a spec: 200 (ok, lista vazia ou não)
 
 ## 3. Pedidos
 
