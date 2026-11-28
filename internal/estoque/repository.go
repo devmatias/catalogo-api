@@ -45,20 +45,36 @@ func (r *Repository) ConsultarQuantidade(ctx context.Context, produtoID int) (in
 
 // Ajustar soma `delta` (positivo = entrada, negativo = saída) à quantidade do produto,
 // criando o registro se ainda não existir. A quantidade resultante nunca é negativa.
+//
+// Duas instruções, não um único upsert: o Postgres valida a constraint CHECK
+// contra a linha candidata do INSERT (produto_id, delta) antes de detectar o
+// conflito e ir para o caminho de UPDATE — então um `INSERT ... ON CONFLICT DO
+// UPDATE SET quantidade = estoque.quantidade + $delta` falharia sempre que
+// delta fosse negativo, mesmo quando o resultado real seria válido. Separar em
+// "garantir que a linha existe" (candidato sempre (produto_id, 0), nunca viola
+// o CHECK) e "aplicar o delta" (um UPDATE comum, que valida o CHECK contra o
+// valor final) evita esse problema sem reabrir a janela leitura-decisão-escrita.
 func (r *Repository) Ajustar(ctx context.Context, produtoID int, delta int) (int, error) {
+	_, err := r.db.ExecContext(ctx,
+		`INSERT INTO estoque (produto_id, quantidade) VALUES ($1, 0)
+		 ON CONFLICT (produto_id) DO NOTHING`,
+		produtoID,
+	)
+	if err != nil {
+		if ehViolacaoDeChaveEstrangeira(err) {
+			return 0, ErrProdutoNaoEncontrado
+		}
+		return 0, err
+	}
+
 	var quantidade int
-	err := r.db.QueryRowContext(ctx,
-		`INSERT INTO estoque (produto_id, quantidade) VALUES ($1, $2)
-		 ON CONFLICT (produto_id) DO UPDATE SET quantidade = estoque.quantidade + $2
-		 RETURNING quantidade`,
+	err = r.db.QueryRowContext(ctx,
+		`UPDATE estoque SET quantidade = quantidade + $2 WHERE produto_id = $1 RETURNING quantidade`,
 		produtoID, delta,
 	).Scan(&quantidade)
 	if err != nil {
 		if ehViolacaoDeCheck(err) {
 			return 0, ErrEstoqueInsuficiente
-		}
-		if ehViolacaoDeChaveEstrangeira(err) {
-			return 0, ErrProdutoNaoEncontrado
 		}
 		return 0, err
 	}

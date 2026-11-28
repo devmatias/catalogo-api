@@ -54,9 +54,20 @@ func (r *Repository) Criar(ctx context.Context, usuarioID int, itensEntrada []It
 			return Pedido{}, err
 		}
 
+		// Duas instruções, não um único upsert -- mesmo motivo do
+		// estoque.Repository.Ajustar: o Postgres valida o CHECK contra a
+		// linha candidata do INSERT antes de resolver o conflito.
 		_, err = tx.ExecContext(ctx,
-			`INSERT INTO estoque (produto_id, quantidade) VALUES ($1, $2)
-			 ON CONFLICT (produto_id) DO UPDATE SET quantidade = estoque.quantidade + $2`,
+			`INSERT INTO estoque (produto_id, quantidade) VALUES ($1, 0)
+			 ON CONFLICT (produto_id) DO NOTHING`,
+			entrada.ProdutoID,
+		)
+		if err != nil {
+			return Pedido{}, err
+		}
+
+		_, err = tx.ExecContext(ctx,
+			`UPDATE estoque SET quantidade = quantidade + $2 WHERE produto_id = $1`,
 			entrada.ProdutoID, -entrada.Quantidade,
 		)
 		if err != nil {
