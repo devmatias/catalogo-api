@@ -20,9 +20,9 @@
 ## 3. Pedidos
 
 - [x] 3.1 Criar migrations `migrations/0005_criar_pedidos.{up,down}.sql`: tabelas `pedidos` (`id`, `usuario_id` FK, `status` default `'criado'`, `criado_em`) e `itens_pedido` (`id`, `pedido_id` FK, `produto_id` FK, `quantidade` com `CHECK (quantidade > 0)`, `preco_unitario`)
-- [ ] 3.2 Criar `internal/pedidos/model.go` com as structs `Pedido` e `ItemPedido`
-- [ ] 3.3 Criar `internal/pedidos/repository.go` com `Repository` (recebe `*sql.DB`) e `Criar(ctx, usuarioID int, itens []ItemPedidoEntrada) (Pedido, error)`: abre `db.BeginTx`, insere `pedidos`, e para cada item — busca `preco` em `produtos` (`sql.ErrNoRows` → `ErrProdutoNaoEncontrado`), faz o upsert de estoque dentro da transação (mesma lógica SQL da tarefa 1.3, duplicada propositalmente — ver design.md decisão 3) traduzindo `23514` para `ErrEstoqueInsuficiente`, insere `itens_pedido`; em qualquer erro faz `tx.Rollback()`, no sucesso `tx.Commit()`
-- [ ] 3.4 Implementar `Repository.ListarPorUsuario(ctx, usuarioID int) ([]Pedido, error)` (cada `Pedido` já com seus `ItemPedido` carregados)
+- [x] 3.2 Criar `internal/pedidos/model.go` com as structs `Pedido` e `ItemPedido`
+- [x] 3.3 Criar `internal/pedidos/repository.go` com `Repository` (recebe `*sql.DB`) e `Criar(ctx, usuarioID int, itens []ItemPedidoEntrada) (Pedido, error)`: abre `db.BeginTx`, insere `pedidos`, e para cada item — busca `preco` em `produtos` (`sql.ErrNoRows` → `ErrProdutoNaoEncontrado`), faz o upsert de estoque dentro da transação (mesma lógica SQL da tarefa 1.3, duplicada propositalmente — ver design.md decisão 3) traduzindo `23514` para `ErrEstoqueInsuficiente`, insere `itens_pedido`; em qualquer erro faz `tx.Rollback()`, no sucesso `tx.Commit()`
+- [x] 3.4 Implementar `Repository.ListarPorUsuario(ctx, usuarioID int) ([]Pedido, error)` (cada `Pedido` já com seus `ItemPedido` carregados)
 - [ ] 3.5 Criar `internal/pedidos/service.go` com `Service` (recebe `Repository` e `*events.Publisher`): `Criar` delega ao repository e, em caso de sucesso, publica `pedido.criado` (com `evento`, `usuario_id`, `pedido`) — mesmo padrão de log-e-não-falha em erro de publish já usado em `produtos.Service.Criar`
 - [ ] 3.6 Criar `internal/pedidos/handler.go` com `Handler` (recebe `Service` e `*auth.Repository`, pra resolver `claims.Usuario` → `usuario_id`) e os métodos `Criar` (POST `/pedidos`) e `Listar` (GET `/pedidos`)
 - [ ] 3.7 Garantir os status codes conforme a spec: 201 (criado), 200 (ok), 400 (lista de itens vazia), 404 (produto inexistente), 409 (estoque insuficiente)
