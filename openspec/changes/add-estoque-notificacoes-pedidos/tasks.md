@@ -5,8 +5,8 @@
 - [x] 1.3 Criar `internal/estoque/repository.go` com `Repository` (recebe `*sql.DB`) e métodos:
       - `ConsultarQuantidade(ctx, produtoID) (int, error)` — `ErrEstoqueNaoEncontrado` se não houver registro
       - `Ajustar(ctx, produtoID, delta int) (int, error)` — `INSERT ... ON CONFLICT (produto_id) DO UPDATE SET quantidade = estoque.quantidade + $delta RETURNING quantidade`; traduz SQLSTATE `23514` (`check_violation` da constraint `quantidade >= 0`) para `ErrEstoqueInsuficiente`, e `23503` (`foreign_key_violation`, produto_id inexistente) para `ErrProdutoNaoEncontrado`
-- [ ] 1.4 Criar `internal/estoque/handler.go` com `Handler` (recebe `Repository` diretamente — sem `Service`, já que não há cache nem evento neste domínio) e os métodos HTTP: `ConsultarQuantidade` (GET `/estoque/{produto_id}`), `Ajustar` (POST `/estoque/{produto_id}/ajustar`)
-- [ ] 1.5 Garantir os status codes conforme a spec: 200 (ok), 403 (sem permissão), 404 (produto ou estoque não encontrado), 409 (estoque insuficiente)
+- [x] 1.4 Criar `internal/estoque/handler.go` com `Handler` (recebe `Repository` diretamente — sem `Service`, já que não há cache nem evento neste domínio) e os métodos HTTP: `ConsultarQuantidade` (GET `/estoque/{produto_id}`), `Ajustar` (POST `/estoque/{produto_id}/ajustar`)
+- [x] 1.5 Garantir os status codes conforme a spec: 200 (ok), 403 (sem permissão), 404 (produto ou estoque não encontrado), 409 (estoque insuficiente)
 
 ## 2. Notificações
 
