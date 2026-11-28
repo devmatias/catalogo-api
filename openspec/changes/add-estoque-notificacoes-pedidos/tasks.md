@@ -32,6 +32,6 @@
 - [x] 4.1 Atualizar `cmd/api/main.go`: instanciar `estoque.Repository`/`Handler`, `notificacoes.Repository`/`Consumidor`/`Handler`, `pedidos.Repository`/`Service`/`Handler`
 - [x] 4.2 Iniciar `notificacoes.Consumidor.Iniciar` numa goroutine antes do `http.ListenAndServe`
 - [x] 4.3 Registrar as rotas novas no `http.ServeMux`: `GET /estoque/{produto_id}`, `POST /estoque/{produto_id}/ajustar` (role admin), `GET /notificacoes`, `POST /pedidos`, `GET /pedidos`, todas atrás de `auth.ComAutenticacao`
-- [ ] 4.4 `go build ./...` e `go run ./cmd/api` sem erro, com o consumidor de notificações logando que começou a escutar a fila
-- [ ] 4.5 Verificação manual via curl: ajustar estoque de um produto como admin, criar um pedido com estoque suficiente (confirma baixa de estoque e 201), criar um pedido sem estoque suficiente (confirma 409 e que nada foi alterado), listar pedidos do usuário, listar notificações do usuário (confirma que a notificação do `pedido.criado` apareceu)
-- [ ] 4.6 Verificação manual via curl: tentar ajustar estoque como usuário não-admin (403), criar pedido com produto inexistente (404), criar pedido com lista de itens vazia (400)
+- [x] 4.4 `go build ./...` e `go run ./cmd/api` sem erro, com o consumidor de notificações logando que começou a escutar a fila
+- [x] 4.5 Verificação manual via curl: ajustar estoque de um produto como admin, criar um pedido com estoque suficiente (confirma baixa de estoque e 201), criar um pedido sem estoque suficiente (confirma 409 e que nada foi alterado), listar pedidos do usuário, listar notificações do usuário (confirma que a notificação do `pedido.criado` apareceu)
+- [x] 4.6 Verificação manual via curl: tentar ajustar estoque como usuário não-admin (403), criar pedido com produto inexistente (404), criar pedido com lista de itens vazia (400)
